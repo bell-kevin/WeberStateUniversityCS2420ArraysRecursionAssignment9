@@ -236,34 +236,41 @@ void solveMaze(int row, int col, bool& finished)
   // Printing note: Immediately after writing a '.' or a '#' in the maze, call printMaze(). 
   // Feel free to change the millisecond timer from 10 to something like 100 or 1000 to help
   // you debug 
+   // Check if the current position is out of bounds
     if (row < 0 || row >= numRows || col < 0 || col >= numCols)
         return;
 
+    // Get the character at the current position
     char current = maze[row][col];
 
+    // Check if the current position is the finish
     if (current == 'F') {
-        finished = true;
-        maze[row][col] = '#';
-        printMaze();
+        finished = true; // Set finished to true
+        maze[row][col] = '#'; // Mark the current position as part of the solution path
+        printMaze(); // Print the maze
         return;
     }
 
+    // Check if the current position is not empty or start
     if (current != ' ' && current != 'S')
         return;
 
+    // Mark the current position as visited
     maze[row][col] = '.';
 
+    // If the solution has not been found yet, try all possible paths
     if (!finished) {
-        solveMaze(row + 1, col, finished);
-        solveMaze(row, col + 1, finished);
-        solveMaze(row - 1, col, finished);
-        solveMaze(row, col - 1, finished);
+        solveMaze(row + 1, col, finished); // Try down
+        solveMaze(row, col + 1, finished); // Try right
+        solveMaze(row - 1, col, finished); // Try up
+        solveMaze(row, col - 1, finished); // Try left
     }
 
+    // If the solution has been found, mark the current position as part of the solution path
     if (finished) {
         maze[row][col] = '#';
     } else {
-        maze[row][col] = ' ';
+        maze[row][col] = ' '; // Otherwise, unmark the current position as visited
     }
 }
 
