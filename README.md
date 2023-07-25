@@ -62,4 +62,4 @@ Concluding comments:
 Recursion is tricky, a single line of code can lead to dramatically different output. Plan out your code before you
 write it. They can also be surprisingly compact. My solutions are under 25 lines for each function.
 The printMaze() can help you debug. Tweak the millisecond value from 10 to 100 to 1000 to help you better
-understand what is happening and
+understand what is happening and why.
