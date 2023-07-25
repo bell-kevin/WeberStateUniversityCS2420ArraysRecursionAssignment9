@@ -236,6 +236,35 @@ void solveMaze(int row, int col, bool& finished)
   // Printing note: Immediately after writing a '.' or a '#' in the maze, call printMaze(). 
   // Feel free to change the millisecond timer from 10 to something like 100 or 1000 to help
   // you debug 
+    if (row < 0 || row >= numRows || col < 0 || col >= numCols)
+        return;
+
+    char current = maze[row][col];
+
+    if (current == 'F') {
+        finished = true;
+        maze[row][col] = '#';
+        printMaze();
+        return;
+    }
+
+    if (current != ' ' && current != 'S')
+        return;
+
+    maze[row][col] = '.';
+
+    if (!finished) {
+        solveMaze(row + 1, col, finished);
+        solveMaze(row, col + 1, finished);
+        solveMaze(row - 1, col, finished);
+        solveMaze(row, col - 1, finished);
+    }
+
+    if (finished) {
+        maze[row][col] = '#';
+    } else {
+        maze[row][col] = ' ';
+    }
 }
 
 
@@ -248,6 +277,35 @@ void findMazeVoids(int row, int col, bool& finished)
   // Printing note: Immediately after writing a '.' or a 'V' in the maze, call printMaze(). 
   // Feel free to change the millisecond timer from 10 to something like 100 or 1000 to help
   // you debug 
+  // Base case: check if the unwinding has reached the starting condition
+    if (row == 1 && col == 2) {
+        // Once the starting condition is reached, iterate through all squares in the maze
+        for (int r = 1; r < numRows - 1; r++) {
+            for (int c = 1; c < numCols - 1; c++) {
+                // Check if the square is ' ' and not accessible (not visited during maze-solving)
+                if (maze[r][c] == ' ') {
+                    maze[r][c] = 'V'; // Mark the square as inaccessible by changing ' ' to 'V'
+                    // Print the maze after the change
+                    printMaze();
+                }
+            }
+        }
+        return;
+    }
+
+    // Check if the current square is a valid move and hasn't been visited
+    if (maze[row][col] == ' ' || maze[row][col] == 'S') {
+        // Mark the square as visited by changing ' ' to '.'
+        maze[row][col] = '.';
+        // Print the maze after the change
+        printMaze();
+
+        // Recursively try all possible paths
+        findMazeVoids(row + 1, col, finished); // Try down
+        findMazeVoids(row, col + 1, finished); // Try right
+        findMazeVoids(row - 1, col, finished); // Try up
+        findMazeVoids(row, col - 1, finished); // Try left
+    }
 }
 
 
@@ -338,4 +396,3 @@ int main(int argc, char** argv) {
     return !findMazeVoids();
   }
 }
-
